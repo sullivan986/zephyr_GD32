@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+board:
+  name: gd32vw553hmq7
+  full_name: GigaDevice GD32VW553HMQ7
+  vendor: gd
+  socs:
+    - name: gd32vw553

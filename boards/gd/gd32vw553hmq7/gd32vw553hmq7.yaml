@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: gd32vw553hmq7
+name: GigaDevice GD32VW553HMQ7
+type: mcu
+arch: riscv
+toolchain:
+  - zephyr
+ram: 288
+flash: 4096
+supported:
+  - uart
+  - gpio
+  - dma
+  - spi
+vendor: gd

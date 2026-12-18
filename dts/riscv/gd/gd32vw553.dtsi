@@ -1,0 +1,104 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * GigaDevice GD32VW553 SoC devicetree.
+ */
+
+#include <freq.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/timer/nuclei-systimer.h>
+
+/ {
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        cpus {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                /* The Nuclei system timer runs at CK_SYS / 4. */
+                timebase-frequency = <DT_FREQ_M(40)>;
+
+                cpu: cpu@0 {
+                        compatible = "nuclei,bumblebee", "riscv";
+                        reg = <0>;
+                        clock-frequency = <DT_FREQ_M(160)>;
+                        riscv,isa-base = "rv32i";
+                        riscv,isa-extensions = "i", "m", "a", "c", "zicsr",
+                                               "zifencei";
+                };
+        };
+
+        soc: soc {
+                compatible = "simple-bus";
+                ranges;
+                #address-cells = <1>;
+                #size-cells = <1>;
+                interrupt-parent = <&eclic>;
+
+                gpioa: gpio@40020000 {
+                        compatible = "gd,gd32vw55x-gpio";
+                        reg = <0x40020000 0x400>;
+                        status = "disabled";
+                        gpio-controller;
+                        #gpio-cells = <2>;
+                        ngpios = <16>;
+                };
+
+                gpiob: gpio@40020400 {
+                        compatible = "gd,gd32vw55x-gpio";
+                        reg = <0x40020400 0x400>;
+                        status = "disabled";
+                        gpio-controller;
+                        #gpio-cells = <2>;
+                        ngpios = <16>;
+                };
+
+                gpioc: gpio@40020800 {
+                        compatible = "gd,gd32vw55x-gpio";
+                        reg = <0x40020800 0x400>;
+                        status = "disabled";
+                        gpio-controller;
+                        #gpio-cells = <2>;
+                        ngpios = <16>;
+                };
+
+                dma0: dma@40026000 {
+                        compatible = "gd,gd32vw55x-dma";
+                        reg = <0x40026000 0x400>;
+                        interrupts = <30 0>, <31 0>, <32 0>, <33 0>,
+                                     <34 0>, <35 0>, <36 0>, <37 0>;
+                        dma-channels = <8>;
+                        #dma-cells = <2>;
+                        status = "disabled";
+                };
+
+                spi0: spi@40013000 {
+                        compatible = "gd,gd32vw55x-spi";
+                        reg = <0x40013000 0x400>;
+                        interrupts = <54 0>;
+                        #address-cells = <1>;
+                        #size-cells = <0>;
+                        status = "disabled";
+                };
+
+                systimer: timer@d1000000 {
+                        compatible = "nuclei,systimer", "riscv,machine-timer";
+                        reg = <0xd1000000 0x8 0xd1000008 0x8>;
+                        reg-names = "mtime", "mtimecmp";
+                        interrupts-extended = <&eclic 7 0>;
+                        clk-divider = <NUCLEI_SYSTIMER_DIVIDER_4>;
+                };
+
+                eclic: interrupt-controller@d2000000 {
+                        compatible = "nuclei,eclic";
+                        reg = <0xd2000000 0x2000>;
+                        #address-cells = <0>;
+                        #interrupt-cells = <2>;
+                        interrupt-controller;
+                };
+        };
+
+        sram0: memory@20000000 {
+                compatible = "mmio-sram";
+        };
+};

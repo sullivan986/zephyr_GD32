@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Generic SPI device attached to a GD32VW55x SPI controller, used by the
+  bring-up application to obtain a spi_dt_spec from the devicetree.
+
+compatible: "gd,gd32vw55x-spidev"
+
+include: spi-device.yaml

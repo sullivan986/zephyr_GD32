@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+family:
+  - name: gd_gd32vw
+    series:
+      - name: gd32vw55x
+        socs:
+          - name: gd32vw553

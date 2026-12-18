@@ -1,0 +1,127 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * GigaDevice GD32VW553HMQ7 (QFN40, 4 MiB flash, 288 KiB + 32 KiB shared SRAM).
+ *
+ * Pin defaults follow the Yinghuo GD32VW553-IOT-V2 board (schematic
+ * SCH20250527 V4, 2025-07-21):
+ *   - USART0 connects to the on-board CH340N USB-UART: PB15 is MCU TX
+ *     (CH340N RXD) and PA8 is MCU RX (CH340N TXD).
+ *   - The user LED D5 is on PB2 (active high), key K2 on PB11 (active low
+ *     with a 10 kOhm pull-up).
+ *   - BOOT0 is PC8 and BOOT1 is PB1, pulled down by 10 kOhm each and
+ *     pulled up through the SW1 DIP switch.
+ *   - The on-board QSPI flash U4 uses PA4 (IO3/RST#), PA5 (CS#), PA6 (SCK),
+ *     PA7 (IO0), PB3 (IO1) and PB4 (IO2). These pins must not be reused for
+ *     other functions unless the flash is left unpopulated.
+ *   - The 40 MHz crystal Y1 is fitted on XTAL1/XTAL2.
+ *
+ * SPI0 is wired to the header pins PA11 (SCK), PA9 (MOSI) and PA10 (MISO),
+ * all AF0. Chip selects and SPI children are defined by the application.
+ */
+
+/dts-v1/;
+
+#include <mem.h>
+#include <gd/gd32vw553.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+        compatible = "gd,gd32vw553hmq7";
+        model = "GD32VW553-IOT-V2 (GD32VW553HMQ7)";
+
+        chosen {
+                zephyr,sram = &sram0;
+                zephyr,flash = &flash0;
+                zephyr,console = &usart0;
+                zephyr,shell-uart = &usart0;
+        };
+
+        aliases {
+                led0 = &led;
+                sw0 = &key;
+        };
+
+        leds {
+                compatible = "gpio-leds";
+
+                led: led {
+                        gpios = <&gpiob 2 GPIO_ACTIVE_HIGH>;
+                        label = "LED_D5";
+                };
+        };
+
+        gpio_keys {
+                compatible = "gpio-keys";
+
+                key: key {
+                        gpios = <&gpiob 11 GPIO_ACTIVE_LOW>;
+                        label = "KEY_K2";
+                        zephyr,code = <INPUT_KEY_A>;
+                };
+        };
+
+        flash0: flash@8000000 {
+                compatible = "soc-nv-flash";
+                reg = <0x08000000 DT_SIZE_K(4096)>;
+                erase-block-size = <4096>;
+                write-block-size = <4>;
+                #address-cells = <1>;
+                #size-cells = <1>;
+        };
+};
+
+&soc {
+        usart0: serial@40004800 {
+                compatible = "gd,gd32vw55x-usart";
+                reg = <0x40004800 0x400>;
+                interrupts = <56 0>;
+                status = "okay";
+                current-speed = <115200>;
+                /* PB15 = USART0_TX (AF8) -> CH340N RXD, PA8 = USART0_RX (AF2) <- CH340N TXD. */
+                tx-port = <1>;
+                tx-pin = <15>;
+                tx-af = <8>;
+                rx-port = <0>;
+                rx-pin = <8>;
+                rx-af = <2>;
+        };
+};
+
+&sram0 {
+        /* SRAM0..SRAM2 plus 96 KiB of SRAM3; top 32 KiB is shared SRAM. */
+        reg = <0x20000000 DT_SIZE_K(288)>;
+};
+
+&gpioa {
+        status = "okay";
+};
+
+&gpiob {
+        status = "okay";
+};
+
+&gpioc {
+        status = "okay";
+};
+
+&dma0 {
+        status = "okay";
+};
+
+&spi0 {
+        status = "okay";
+        /* Header pins: PA11 = SCK, PA9 = MOSI, PA10 = MISO (all AF0). */
+        sck-port = <0>;
+        sck-pin = <11>;
+        sck-af = <0>;
+        mosi-port = <0>;
+        mosi-pin = <9>;
+        mosi-af = <0>;
+        miso-port = <0>;
+        miso-pin = <10>;
+        miso-af = <0>;
+        /* SPI TX on DMA channel 3, RX on channel 2, request slot 3. */
+        dmas = <&dma0 3 3>, <&dma0 2 3>;
+        dma-names = "tx", "rx";
+};

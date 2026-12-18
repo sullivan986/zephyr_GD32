@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  GigaDevice GD32VW55x SPI controller.
+
+  The port has no pinctrl abstraction, so the pins are described directly.
+  Port indices follow GPIOA..GPIOC = 0..2 and the alternate function number is
+  the value from the datasheet AF table (GPIO_AF_0..GPIO_AF_15). For example
+  PA9 (MOSI), PA10 (MISO) and PA11 (SCK) use AF0, while PA5 (SCK), PA6 (MISO)
+  and PA7 (MOSI) use AF5.
+
+  Chip select is controlled in software through the "cs-gpios" property.
+
+  Adding "dmas" entries named "tx" and "rx" moves transfers to the DMA
+  controller when CONFIG_SPI_GD32VW55X_DMA is enabled. The two cells of each
+  specifier are the DMA channel and the peripheral request slot.
+
+compatible: "gd,gd32vw55x-spi"
+
+include: [spi-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  sck-port:
+    type: int
+    required: true
+    enum: [0, 1, 2]
+    description: GPIO port of the SCK pin (0 = GPIOA).
+
+  sck-pin:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: SCK pin number within sck-port.
+
+  sck-af:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: Alternate function number of the SCK pin.
+
+  mosi-port:
+    type: int
+    required: true
+    enum: [0, 1, 2]
+    description: GPIO port of the MOSI pin (0 = GPIOA).
+
+  mosi-pin:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: MOSI pin number within mosi-port.
+
+  mosi-af:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: Alternate function number of the MOSI pin.
+
+  miso-port:
+    type: int
+    required: true
+    enum: [0, 1, 2]
+    description: GPIO port of the MISO pin (0 = GPIOA).
+
+  miso-pin:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: MISO pin number within miso-port.
+
+  miso-af:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: Alternate function number of the MISO pin.
+
+  dmas:
+    type: phandle-array
+    description: |
+      Optional TX and RX DMA specifiers, in the order given by dma-names.
+
+  dma-names:
+    type: string-array
+    description: |
+      Names of the DMA specifiers. "tx" and "rx" are understood.

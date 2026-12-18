@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  GigaDevice GD32VW55x DMA controller.
+
+  A channel specifier carries the channel index and the peripheral request
+  selection value: <&dma0 channel slot>. The slot is the value programmed into
+  DMA_CHxCTL.PERIEN[2:0] (0..7), selected from the DMA peripheral request
+  table in the GD32VW55x user manual.
+
+compatible: "gd,gd32vw55x-dma"
+
+include: dma-controller.yaml
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+    description: |
+      Eight interrupts, one per DMA channel (DMA_Channel0..DMA_Channel7),
+      in channel order.
+
+  dma-channels:
+    required: true
+    description: Number of channels (eight on this SoC).
+
+  "#dma-cells":
+    const: 2
+
+dma-cells:
+  - channel
+  - slot

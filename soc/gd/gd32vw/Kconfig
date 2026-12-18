@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_FAMILY_GD_GD32VW
+        select BUILD_OUTPUT_HEX
+
+if SOC_FAMILY_GD_GD32VW
+
+rsource "*/Kconfig"
+
+endif # SOC_FAMILY_GD_GD32VW

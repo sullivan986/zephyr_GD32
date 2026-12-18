@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_FAMILY_GD_GD32VW
+        bool
+
+config SOC_FAMILY
+        default "gd_gd32vw" if SOC_FAMILY_GD_GD32VW
+
+rsource "*/Kconfig.soc"

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  GigaDevice GD32VW55x GPIO port controller.
+
+  One node per port (GPIOA, GPIOB, GPIOC). Every port is a separate register
+  block with 16 pins. Interrupts are not implemented: the driver is polled.
+
+compatible: "gd,gd32vw55x-gpio"
+
+include: [gpio-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  "#gpio-cells":
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags

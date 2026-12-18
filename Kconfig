@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# The SoC family and series Kconfig files under soc/ are picked up by the
+# Zephyr HWMv2 build system through soc/gd/gd32vw/soc.yml.
+
+config UART_GD32VW55X
+        bool "GigaDevice GD32VW55x USART driver"
+        default y
+        depends on SOC_GD32VW553
+        depends on SERIAL
+        depends on DT_HAS_GD_GD32VW55X_USART_ENABLED
+        select SERIAL_HAS_DRIVER
+        select SERIAL_SUPPORT_INTERRUPT
+        help
+          Enable the USART0/UART1/UART2 driver for GD32VW55x series devices.
+
+          Polling covers the console; CONFIG_UART_INTERRUPT_DRIVEN provides
+          the interrupt-driven UART API.
+
+config GPIO_GD32VW55X
+        bool "GigaDevice GD32VW55x GPIO driver"
+        default y
+        depends on SOC_GD32VW553
+        depends on GPIO
+        depends on DT_HAS_GD_GD32VW55X_GPIO_ENABLED
+        help
+          Enable the GPIO port driver for GPIOA, GPIOB and GPIOC.
+
+          The driver is polled; pin interrupts are not implemented.
+
+config DMA_GD32VW55X
+        bool "GigaDevice GD32VW55x DMA driver"
+        default y
+        depends on SOC_GD32VW553
+        depends on DMA
+        depends on DT_HAS_GD_GD32VW55X_DMA_ENABLED
+        help
+          Enable the 8-channel DMA controller for GD32VW55x series devices.
+
+          Each channel moves a contiguous block between a peripheral and
+          memory (or memory to memory) and can be triggered by software or by
+          one of the eight peripheral request lines selected through the
+          devicetree "slot" cell.
+
+config SPI_GD32VW55X
+        bool "GigaDevice GD32VW55x SPI driver"
+        default y
+        depends on SOC_GD32VW553
+        depends on SPI
+        depends on DT_HAS_GD_GD32VW55X_SPI_ENABLED
+        help
+          Enable the SPI0 master driver for GD32VW55x series devices.
+
+          The driver supports 8- and 16-bit frames, all clock polarity/phase
+          modes, LSB/MSB first and software-controlled chip select through
+          cs-gpios. Transfers are polled by default, or use the DMA controller
+          when CONFIG_SPI_GD32VW55X_DMA is enabled and the node has "dmas"
+          entries named "tx" and "rx".
+
+config SPI_GD32VW55X_DMA
+        bool "Use DMA for GD32VW55x SPI transfers"
+        default y
+        depends on SPI_GD32VW55X
+        depends on DMA_GD32VW55X
+        help
+          Move SPI TX and RX data with the DMA controller instead of polling.
+          Requires "dmas" and "dma-names" ("tx" and "rx") on the SPI node.

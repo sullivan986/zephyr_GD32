@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  GigaDevice GD32VW55x USART/UART configured in asynchronous mode.
+
+  The port has no pinctrl abstraction in this port, so the pins are described
+  directly. Port indices follow GPIOA..GPIOC = 0..2 and the alternate function
+  number is the value from the datasheet AF table (GPIO_AF_0..GPIO_AF_15).
+
+compatible: "gd,gd32vw55x-usart"
+
+include: uart-controller.yaml
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  tx-port:
+    type: int
+    required: true
+    enum: [0, 1, 2]
+    description: GPIO port of the TX pin (0 = GPIOA).
+
+  tx-pin:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: TX pin number within tx-port.
+
+  tx-af:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: Alternate function number of the TX pin.
+
+  rx-port:
+    type: int
+    enum: [0, 1, 2]
+    description: GPIO port of the RX pin (0 = GPIOA). Omit for TX-only.
+
+  rx-pin:
+    type: int
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: RX pin number within rx-port.
+
+  rx-af:
+    type: int
+    enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    description: Alternate function number of the RX pin.

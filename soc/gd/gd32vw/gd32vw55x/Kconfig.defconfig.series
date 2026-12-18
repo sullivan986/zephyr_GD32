@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_SERIES_GD32VW55X
+
+rsource "Kconfig.defconfig.gd32*"
+
+endif # SOC_SERIES_GD32VW55X
